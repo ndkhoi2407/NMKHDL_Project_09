@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+node_modules/
+.env
+.env.*
+data/
+output/
+hf_dataset/
+_build/
+*.zip
+*.pdf
+*.pptx
+*.parquet
+*.csv
+*.jsonl
