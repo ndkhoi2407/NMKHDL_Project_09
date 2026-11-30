@@ -1,0 +1,5 @@
+# Optional export / offline Hugging Face QA / poster dependencies; Python 3.11+.
+# Core audit, labels, logistic regression and evaluation use the standard library.
+pyarrow>=18,<24
+datasets>=3,<5
+python-pptx>=1,<2
