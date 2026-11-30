@@ -1,0 +1,2 @@
+positive_queries_total,positive_queries_found,single_candidate_queries,ranking_eligible_queries,MRR,Hit@5,Recall@5
+17,17,2,15,1.0,1.0,1.0
