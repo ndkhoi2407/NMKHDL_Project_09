@@ -1,6 +1,6 @@
 # Milestone 3 — Reference matching
 
-Nguyễn Tiến Thành · 24127121 · Group 09. Assigned publications: **2607.03694–2607.08693**.
+Nguyễn Đăng Khôi · 24127121 · Group 09. Assigned publications: **2608.19007–2608.24006**.
 
 This directory contains the M3 implementation, review tools and tests. Poster files, labels, model weights, metrics, datasets and other generated results are intentionally excluded at the author's request. Existing M1/M2 code and other members' work are unchanged.
 
