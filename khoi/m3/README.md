@@ -6,7 +6,7 @@ This directory contains the M3 implementation, review tools and tests. Poster fi
 
 ## Environment and offline checks
 
-Run from `nguyen_tien_thanh/milestone3` after cloning the group repository:
+Run from `khoi/m3` after cloning the group repository:
 
 ```powershell
 python -m venv .venv
@@ -26,7 +26,7 @@ The pipeline consumes the existing M1/M2 **processed corpus**, not raw TeX or th
 data/
   discovery.json
   references_status.json
-  2607-03694/ ... 2607-08693/
+  2608-19007/ ... 2608-24006/
     metadata.json
     references.json
     parsed.json
@@ -36,13 +36,7 @@ data/
 
 Use an absolute `--data` path to an existing corpus, or regenerate inputs with that M1/M2 pipeline. A clean clone can run the tests immediately after dependency installation; it cannot reproduce historical numerical results without the original corpus, selected pools and reviewed labels, which are intentionally not included. Human decisions must not be synthesized to fill this gap.
 
-The dataset URL recorded in the local project is [SoComplicate123/group09-m3-2607](https://huggingface.co/datasets/SoComplicate123/group09-m3-2607). Public availability is not asserted by this source submission. To download its processed Parquet tables, if available:
-
-```powershell
-python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='SoComplicate123/group09-m3-2607', repo_type='dataset', local_dir='hf_dataset')"
-```
-
-Those tables are the publication format, not a byte-identical replacement for the original JSON inputs or internal reviewed-label provenance. Do not point `--data` at the downloaded Parquet directory.
+The dataset URL recorded in the local project is [Khoi123456/Group-09-dataset-Khoi](https://huggingface.co/datasets/Khoi123456/Group09-dataset-Khoi).
 
 ## Run a new pipeline
 
