@@ -1,4 +1,48 @@
-﻿# M3 - Feature Engineering and Reference Matching
+# M3 — Reference matching for 2608.24007–2608.29006
+
+## Final held-out evaluation
+
+| Evaluation | Method | Labelled entries | Metric |
+|---|---|---:|---:|
+| Exploratory pilot | Hand-weighted baseline | 15 eligible positive queries | MRR 1.0000 |
+| Manual test · 2608.24688 | Class-balanced Logistic Regression | 20 | MRR@5 0.4000 |
+| Automatic test · 2608.26351 | Same fitted model | 560 | MRR@5 0.0125 |
+| Combined test | Same fitted model | 580 | **MRR@5 0.02586** |
+
+Five manual papers supplied 20 reviewed entries each (23 matches, 77 no-matches). Seed 2608 selected 500 additional papers from those with at most 10,000 existing candidate pairs. All 31,712 entries of these papers received weak labels. The automatic pool covers 10.01% of the 4,995 papers outside the manual pool. Each of validation and test contains one manual and one automatic paper. The other 501 papers form the training pool.
+
+Each entry is compared only to references belonging to its own publication. Labels identify a single correct reference or a no-match. No-match entries contribute zero to MRR@5, as do correct references missing from the top five. The sum of reciprocal ranks was 8 for manual test and 7 for automatic test, giving 15/580 overall. Of the 560 automatically labelled test entries, 553 were weak no-matches. Validation MRR@5 was 0.11858 over 253 entries. Pilot MRR uses only positive queries with multiple candidates and has a different denominator.
+
+## Features and training
+
+Class-balanced logistic regression trained on 621,600 within-paper candidate pairs, including 6,991 positives. At prediction time the model ranks candidates by decision score. The four inputs below are computed from normalized citation and reference metadata.
+
+| Feature | Why it helps | Training mean, positive / negative |
+|---|---|---:|
+| Character similarity of titles | Tolerates spelling and formatting differences | 0.999 / 0.367 |
+| Jaccard overlap of title tokens | Recognizes words shared across reordered titles | 0.997 / 0.053 |
+| Jaccard overlap of authors | Adds identity evidence independent of title wording | 0.074 / 0.001 |
+| Equal year | Rewards agreement between publication and reference years | 0.628 / 0.097 |
+
+The automatic matcher combines the two title features with weights 0.65 and 0.35, requires a score of at least 0.90 and a 0.04 lead for multiple candidates. This reuse of title information partly explains the separation on weak labels. Automatic scores describe agreement with the heuristic.
+
+## Run and validate
+
+Install Python 3.14 and the dependencies below. From this member directory, point M3_WORKSPACE at the existing milestone3 working folder. It contains data/<paper>/references.json, m2_final/bibtex.jsonl, the two baseline inputs in m3_release (pilot_labeled_dataset.csv and full_range_status_5000.csv), and the confirmed submission/manual_review.csv. Its parent holds the M1 paper metadata and consolidated M2 elements and hierarchy JSONL. Preserve string identifiers and trailing zeroes. The reviewed CSV is an input to reproducing the final supervised run.
+
+~~~powershell
+python -m pip install -r src/requirements-m3.txt
+$env:M3_WORKSPACE = 'D:\Project\arxiv-milestone1\milestone3'
+python src/build_corpus.py
+python src/run_matching.py
+python src/validate_submission.py
+~~~
+
+The run writes the fitted model, split assignments, labels, per-entry evaluation, predictions and metrics in submission/. Validation checks all six schemas, row counts, split membership, candidate ownership and labelled query coverage, then recomputes MRR@5 from Parquet. The predictions table has 32,202 rows. The six-table dataset is hosted on [Hugging Face](https://huggingface.co/datasets/ntakhoa24127061/24127061).
+
+## Historical baseline and pilot
+
+
 
 ## 1. Overview
 
