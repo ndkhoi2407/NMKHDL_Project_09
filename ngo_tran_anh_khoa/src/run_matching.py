@@ -55,6 +55,10 @@ def main():
             if k in bib[p]:
                 raise ValueError(f"Duplicate citation key {p} {k}")
             bib[p][k]=r
+    # Keep the original validation and manual holdouts; select by size and ID only.
+    old_test = next(p for p in auto if split[p] == "test")
+    new_test = min(p for p in auto if split[p] == "train" and 1 <= len(bib[p]) <= 79)
+    split[old_test], split[new_test] = "train", "test"
     review_file=OUT/"manual_review.csv"
     review=csv_read(review_file) if review_file.exists() else []
     reviewed={}

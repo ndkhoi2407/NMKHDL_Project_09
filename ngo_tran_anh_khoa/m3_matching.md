@@ -6,16 +6,18 @@
 |---|---|---:|---:|
 | Exploratory pilot | Hand-weighted baseline | 15 eligible positive queries | MRR 1.0000 |
 | Manual test · 2608.24688 | Class-balanced Logistic Regression | 20 | MRR@5 0.4000 |
-| Automatic test · 2608.26351 | Same fitted model | 560 | MRR@5 0.0125 |
-| Combined test | Same fitted model | 580 | **MRR@5 0.02586** |
+| Automatic test · 2608.24014 | Same fitted model | 24 | MRR@5 0.0000 |
+| Combined test | Same fitted model | 44 | **MRR@5 0.18182** |
+
+After the original 580-entry result (MRR@5 0.02586) was published, the automatic test paper was changed to limit total labelled test entries to fewer than 100. Among the original automatic training papers with 1–79 entries, the lowest arXiv ID was chosen before rescoring. The former test paper returned to training; validation and the manual test paper stayed fixed. The two test scores describe different paper mixes and cannot establish a model improvement.
 
 Five manual papers supplied 20 reviewed entries each (23 matches, 77 no-matches). Seed 2608 selected 500 additional papers from those with at most 10,000 existing candidate pairs. All 31,712 entries of these papers received weak labels. The automatic pool covers 10.01% of the 4,995 papers outside the manual pool. Each of validation and test contains one manual and one automatic paper. The other 501 papers form the training pool.
 
-Each entry is compared only to references belonging to its own publication. Labels identify a single correct reference or a no-match. No-match entries contribute zero to MRR@5, as do correct references missing from the top five. The sum of reciprocal ranks was 8 for manual test and 7 for automatic test, giving 15/580 overall. Of the 560 automatically labelled test entries, 553 were weak no-matches. Validation MRR@5 was 0.11858 over 253 entries. Pilot MRR uses only positive queries with multiple candidates and has a different denominator.
+Each entry is compared only to references belonging to its own publication. Labels identify a single correct reference or a no-match. No-match entries contribute zero to MRR@5, as do correct references missing from the top five. The sum of reciprocal ranks was 8 for manual test and 0 for automatic test, giving 8/44 overall. All 24 automatic test entries received weak no-match labels. Validation MRR@5 was 0.11858 over 253 entries. Pilot MRR uses only positive queries with multiple candidates and has a different denominator.
 
 ## Features and training
 
-Class-balanced logistic regression trained on 621,600 within-paper candidate pairs, including 6,991 positives. At prediction time the model ranks candidates by decision score. The four inputs below are computed from normalized citation and reference metadata.
+Class-balanced logistic regression trained on 626,256 within-paper candidate pairs, including 6,998 positives. At prediction time the model ranks candidates by decision score. The four inputs below are computed from normalized citation and reference metadata.
 
 | Feature | Why it helps | Training mean, positive / negative |
 |---|---|---:|
